@@ -124,3 +124,12 @@ tags
 
 
 tutorial/_build/
+
+# Python and agent tooling
+.venv/
+*.egg-info/
+.ruff_cache/
+.ty/
+.claude
+.goals
+.env.worktree

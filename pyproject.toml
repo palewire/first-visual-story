@@ -23,3 +23,47 @@ classifiers = [
 
 [tool.setuptools]
 packages = []
+
+[dependency-groups]
+dev = [
+    "click",
+    "deptry",
+    "pre-commit",
+    "ruff",
+    "ty",
+    "zizmor",
+]
+
+[tool.ruff]
+target-version = "py313"
+# pydoclint (DOC) rules are still in preview, so opt in to them by name only.
+preview = true
+# The tutorial text and the code students copy are not ours to restyle.
+extend-exclude = ["demo", "tutorial/_build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "S", "PTH", "RUF", "D", "DOC201", "DOC402", "DOC501"]
+explicit-preview-rules = true
+ignore = ["E501", "S101", "RUF001", "RUF005"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Sphinx settings file: variable names are fixed by Sphinx and it has no functions.
+"tutorial/conf.py" = ["D100", "A001"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+include = ["scripts", "tutorial/conf.py"]
+
+[tool.deptry]
+extend_exclude = ["demo", "tutorial/_build"]
+
+[tool.deptry.per_rule_ignores]
+# Helper scripts run only in development, so a dev dependency is enough.
+DEP004 = ["click"]
+# Sphinx loads these by name from tutorial/conf.py.
+DEP002 = ["sphinx", "sphinx-autobuild", "sphinx-multitoc-numbering", "myst-parser", "sphinx-palewire-theme"]

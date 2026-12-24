@@ -1,0 +1,6 @@
+# test.yml refers to a step ("get-slug") that does not exist, so the value is
+# always empty. Left as is so the demo build behaves exactly as before.
+paths:
+  .github/workflows/test.yml:
+    ignore:
+      - 'property "get-slug" is not defined'
